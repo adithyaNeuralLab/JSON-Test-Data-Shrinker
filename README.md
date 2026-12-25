@@ -1,6 +1,9 @@
 # JSON Test Data Shrinker
 
-A deterministic, structure-aware Java 17+ library (distributed as a Maven artifact) that takes a large failing JSON input and a user-supplied failure predicate, then produces the smallest valid JSON input it can find that still reproduces the same bug.
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.adithyaneurallab/json-test-data-shrinker.svg)](https://central.sonatype.com/artifact/io.github.adithyaneurallab/json-test-data-shrinker)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A deterministic, structure-aware Java 17+ library (distributed on [Maven Central](https://central.sonatype.com/artifact/io.github.adithyaneurallab/json-test-data-shrinker)) that takes a large failing JSON input and a user-supplied failure predicate, then produces the smallest valid JSON input it can find that still reproduces the same bug.
 
 Built on **Jackson's tree model** (`JsonNode`) with **delta debugging (`ddmin`)**, the core library has **no compile-time dependency on any test framework** (JUnit 5 is test-scoped only).
 
