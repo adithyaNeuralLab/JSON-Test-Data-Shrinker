@@ -67,6 +67,21 @@ mvn clean install
 The packaged artifacts are produced at:
 - `target/json-test-data-shrinker-1.0.0.jar`
 - `target/json-test-data-shrinker-1.0.0-sources.jar`
+- `target/json-test-data-shrinker-1.0.0-javadoc.jar`
+
+### Publishing to Maven Central (Sonatype Central Portal)
+
+`pom.xml` includes a `release` profile configured with `maven-source-plugin`, `maven-javadoc-plugin`, `maven-gpg-plugin`, and `central-publishing-maven-plugin`:
+
+1. Verify the `io.github.adithyaneurallab` namespace on [Sonatype Central Portal](https://central.sonatype.com) (sign in with GitHub) and generate a **User Token**.
+2. Create a GPG signing key and publish its public key to a keyserver (e.g., `keyserver.ubuntu.com`).
+3. Configure `~/.m2/settings.xml` with `<server><id>central</id>...</server>` and run:
+
+```bash
+mvn -Prelease clean deploy
+```
+
+Alternatively, add the repository secrets `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `GPG_PRIVATE_KEY`, and `GPG_PASSPHRASE` in GitHub and publish via the **Publish to Maven Central** GitHub Actions workflow.
 
 ---
 
